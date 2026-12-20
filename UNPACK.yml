@@ -1,0 +1,36 @@
+# UNPACK.yml
+# Full Package with Smart Router
+# Review this manifest against the actual extracted files before deployment.
+
+package:
+  name: full-package-smart-router
+  version: "1.0"
+  description: >
+    Opportunity discovery and AI-assisted job execution package.
+    The Opportunity Scout finds and prepares opportunities; the Competition Agent
+    attempts to create job deliverables and prepares them for human review.
+
+  components:
+    - name: opportunity-scout
+      path: opportunity-scout/
+      purpose:
+        - discover grants, competitions, bounties, and other opportunities
+        - assess and score opportunities
+        - draft application material
+        - track application status and earnings
+        - send scheduled email digests
+      deployment:
+        platform: Supabase
+        dashboard: GitHub Pages or another static web host
+        database: Supabase PostgreSQL
+        scheduled_jobs: Supabase Cron / scheduled functions
+      ai_provider:
+        preferred: Groq
+        secrets:
+          api_key: LLM_API_KEY
+          base_url: LLM_BASE_URL
+          model: LLM_MODEL
+      notes:
+        - Verify eligibility and source details against the original opportunity.
+        - AI scoring is not a guarantee of eligibility or success.
+        - Follow the Scout README for exact SQL and function names.
